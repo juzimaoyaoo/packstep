@@ -1,0 +1,8 @@
+{
+  "version": 1,
+  "networks": {
+    "packstep": {
+      "loadcheck": "https://raw.githubusercontent.com/juzimaoyaoo/packstep/main/peer/loadcheck"
+    }
+  }
+}

@@ -1,0 +1,18 @@
+{
+  "networks": [
+    {
+      "name": "packstep",
+      "front_man": "dispatcher",
+      "hocon": "packstep.network.json"
+    }
+  ],
+  "peer_policy": {
+    "allowed_origins": [
+      "https://raw.githubusercontent.com"
+    ]
+  },
+  "llm": {
+    "router": "browser:packstep",
+    "model": "intent-20-v2"
+  }
+}

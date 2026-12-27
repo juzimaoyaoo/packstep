@@ -1,0 +1,272 @@
+{
+  "metadata": {
+    "name": "loadcheck",
+    "description": "Read-only inspection of a carton placement certificate in the caller browser."
+  },
+  "tools": [
+    {
+      "name": "inspector",
+      "function": {
+        "description": "Verify weight, geometry, support and rate math. Return aggregate counts only.",
+        "parameters": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "order",
+            "cartons"
+          ],
+          "properties": {
+            "order": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": [
+                "x",
+                "y",
+                "z",
+                "mass",
+                "qty",
+                "gap",
+                "upright",
+                "goal"
+              ],
+              "properties": {
+                "x": {
+                  "type": "integer",
+                  "minimum": 10,
+                  "maximum": 650
+                },
+                "y": {
+                  "type": "integer",
+                  "minimum": 10,
+                  "maximum": 650
+                },
+                "z": {
+                  "type": "integer",
+                  "minimum": 10,
+                  "maximum": 650
+                },
+                "mass": {
+                  "type": "integer",
+                  "minimum": 1,
+                  "maximum": 12000
+                },
+                "qty": {
+                  "type": "integer",
+                  "minimum": 1,
+                  "maximum": 96
+                },
+                "gap": {
+                  "type": "integer",
+                  "minimum": 0,
+                  "maximum": 25
+                },
+                "upright": {
+                  "type": "boolean"
+                },
+                "goal": {
+                  "enum": [
+                    "cost",
+                    "space",
+                    "count"
+                  ]
+                }
+              }
+            },
+            "cartons": {
+              "type": "array",
+              "minItems": 1,
+              "maxItems": 96,
+              "items": {
+                "type": "object",
+                "additionalProperties": false,
+                "required": [
+                  "id",
+                  "n",
+                  "cost",
+                  "gross",
+                  "items"
+                ],
+                "properties": {
+                  "id": {
+                    "enum": [
+                      "S",
+                      "M",
+                      "L"
+                    ]
+                  },
+                  "n": {
+                    "type": "integer",
+                    "minimum": 1,
+                    "maximum": 96
+                  },
+                  "cost": {
+                    "type": "integer",
+                    "minimum": 1,
+                    "maximum": 1000000
+                  },
+                  "gross": {
+                    "type": "integer",
+                    "minimum": 1,
+                    "maximum": 1000000
+                  },
+                  "items": {
+                    "type": "array",
+                    "minItems": 1,
+                    "maxItems": 96,
+                    "items": {
+                      "type": "array",
+                      "minItems": 6,
+                      "maxItems": 6,
+                      "items": {
+                        "type": "integer",
+                        "minimum": 0,
+                        "maximum": 1000
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      },
+      "instructions": "Ask the proof reader for a geometric replay. Never request customer notes.",
+      "tools": [
+        "proofreader"
+      ],
+      "mode": "delegate"
+    },
+    {
+      "name": "proofreader",
+      "function": {
+        "description": "Independently replay the public carton certificate.",
+        "parameters": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "order",
+            "cartons"
+          ],
+          "properties": {
+            "order": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": [
+                "x",
+                "y",
+                "z",
+                "mass",
+                "qty",
+                "gap",
+                "upright",
+                "goal"
+              ],
+              "properties": {
+                "x": {
+                  "type": "integer",
+                  "minimum": 10,
+                  "maximum": 650
+                },
+                "y": {
+                  "type": "integer",
+                  "minimum": 10,
+                  "maximum": 650
+                },
+                "z": {
+                  "type": "integer",
+                  "minimum": 10,
+                  "maximum": 650
+                },
+                "mass": {
+                  "type": "integer",
+                  "minimum": 1,
+                  "maximum": 12000
+                },
+                "qty": {
+                  "type": "integer",
+                  "minimum": 1,
+                  "maximum": 96
+                },
+                "gap": {
+                  "type": "integer",
+                  "minimum": 0,
+                  "maximum": 25
+                },
+                "upright": {
+                  "type": "boolean"
+                },
+                "goal": {
+                  "enum": [
+                    "cost",
+                    "space",
+                    "count"
+                  ]
+                }
+              }
+            },
+            "cartons": {
+              "type": "array",
+              "minItems": 1,
+              "maxItems": 96,
+              "items": {
+                "type": "object",
+                "additionalProperties": false,
+                "required": [
+                  "id",
+                  "n",
+                  "cost",
+                  "gross",
+                  "items"
+                ],
+                "properties": {
+                  "id": {
+                    "enum": [
+                      "S",
+                      "M",
+                      "L"
+                    ]
+                  },
+                  "n": {
+                    "type": "integer",
+                    "minimum": 1,
+                    "maximum": 96
+                  },
+                  "cost": {
+                    "type": "integer",
+                    "minimum": 1,
+                    "maximum": 1000000
+                  },
+                  "gross": {
+                    "type": "integer",
+                    "minimum": 1,
+                    "maximum": 1000000
+                  },
+                  "items": {
+                    "type": "array",
+                    "minItems": 1,
+                    "maxItems": 96,
+                    "items": {
+                      "type": "array",
+                      "minItems": 6,
+                      "maxItems": 6,
+                      "items": {
+                        "type": "integer",
+                        "minimum": 0,
+                        "maximum": 1000
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      },
+      "instructions": "Use the local, read-only verification action. Never make a carrier booking.",
+      "tools": [
+        "replay_cartons"
+      ],
+      "mode": "action"
+    }
+  ]
+}

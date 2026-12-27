@@ -1,0 +1,16 @@
+{
+  "networks": [
+    {
+      "name": "loadcheck",
+      "front_man": "inspector",
+      "hocon": "loadcheck.network.json"
+    }
+  ],
+  "peer_policy": {
+    "allowed_origins": []
+  },
+  "llm": {
+    "router": "browser:packstep",
+    "model": "intent-20-v2"
+  }
+}

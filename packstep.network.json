@@ -1,0 +1,157 @@
+{
+  "metadata": {
+    "name": "packstep",
+    "description": "Compare mixed-size shipments of identical padded units and identify changes in the best order size."
+  },
+  "tools": [
+    {
+      "name": "dispatcher",
+      "function": {
+        "description": "Route a shipping preference to a packing specialist. Use the named optional checker only on request.",
+        "parameters": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "order",
+            "request"
+          ],
+          "properties": {
+            "order": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": [
+                "x",
+                "y",
+                "z",
+                "mass",
+                "qty",
+                "gap",
+                "upright",
+                "goal"
+              ],
+              "properties": {
+                "x": {
+                  "type": "integer",
+                  "minimum": 10,
+                  "maximum": 650
+                },
+                "y": {
+                  "type": "integer",
+                  "minimum": 10,
+                  "maximum": 650
+                },
+                "z": {
+                  "type": "integer",
+                  "minimum": 10,
+                  "maximum": 650
+                },
+                "mass": {
+                  "type": "integer",
+                  "minimum": 1,
+                  "maximum": 12000
+                },
+                "qty": {
+                  "type": "integer",
+                  "minimum": 1,
+                  "maximum": 96
+                },
+                "gap": {
+                  "type": "integer",
+                  "minimum": 0,
+                  "maximum": 25
+                },
+                "upright": {
+                  "type": "boolean"
+                },
+                "goal": {
+                  "enum": [
+                    "cost",
+                    "space",
+                    "count"
+                  ]
+                }
+              }
+            },
+            "request": {
+              "type": "string",
+              "maxLength": 140
+            }
+          }
+        }
+      },
+      "instructions": "Use the order goal unless the shopper asks for a different priority. Delegate to the packing specialist. Report modeled cents only. Share no private context.",
+      "tools": [
+        "planner",
+        "loadcheck"
+      ],
+      "mode": "route"
+    },
+    {
+      "name": "planner",
+      "function": {
+        "description": "Find a reproducible layout and a quantity curve.",
+        "parameters": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "x",
+            "y",
+            "z",
+            "mass",
+            "qty",
+            "gap",
+            "upright",
+            "goal"
+          ],
+          "properties": {
+            "x": {
+              "type": "integer",
+              "minimum": 10,
+              "maximum": 650
+            },
+            "y": {
+              "type": "integer",
+              "minimum": 10,
+              "maximum": 650
+            },
+            "z": {
+              "type": "integer",
+              "minimum": 10,
+              "maximum": 650
+            },
+            "mass": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 12000
+            },
+            "qty": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 96
+            },
+            "gap": {
+              "type": "integer",
+              "minimum": 0,
+              "maximum": 25
+            },
+            "upright": {
+              "type": "boolean"
+            },
+            "goal": {
+              "enum": [
+                "cost",
+                "space",
+                "count"
+              ]
+            }
+          }
+        }
+      },
+      "instructions": "Run the local carton solver under its declared geometric constraints. Include positions, weights and integer-cent totals.",
+      "tools": [
+        "solve_cartons"
+      ],
+      "mode": "action"
+    }
+  ]
+}

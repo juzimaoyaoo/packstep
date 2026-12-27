@@ -1,0 +1,32 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; connect-src 'self' https://raw.githubusercontent.com; object-src 'none'; base-uri 'none'; form-action 'none'; style-src 'self' 'unsafe-inline'">
+<title>Packstep · Carton planning studio</title><link rel="stylesheet" href="style.css"><link rel="icon" href="mark.svg"></head>
+<body><header><div class="logo"><img src="mark.svg" width="38" height="38" alt="">Packstep</div><div class="sep">Carton planning studio</div><button id="guide">How it works</button><button id="network">Agent log ↗</button></header>
+<main><div class="title"><div><div class="tag">DISPATCH DESK &nbsp; / &nbsp; 01</div><h1>Where does the next one go?</h1></div><p>Find the last unit that fits before your shipping cost jumps.</p></div>
+<section class="desk">
+<form id="order"><h2><small>01</small> The batch</h2>
+<label>Example order<select id="preset"><option>Tea tins · 46</option><option>Art prints · 18</option><option>Stoneware · 16</option><option>Oversized · 1</option><option>Jars · 52 · compare goals</option><option disabled>Custom batch</option></select></label>
+<div class="group"><label>Length<input id="x" type="number" required></label><label>Width<input id="y" type="number" required></label><label>Height<input id="z" type="number" required></label></div>
+<div class="units">Unit dimensions in mm</div>
+<div class="group"><label>Weight · g<input id="mass" type="number" required></label><label>Pad · mm / face<input id="gap" type="number" required></label></div>
+<label class="row">Units <input id="qty" type="number" required></label><input aria-label="Quantity slider" id="slide" type="range" min="1" max="96">
+<label class="flag"><input type="checkbox" id="upright"> Keep top facing up</label>
+<label>Choose a priority<select id="goal"><option value="cost">Lowest cost</option><option value="space">Least carton volume</option><option value="count">Fewest cartons</option></select></label>
+<label class="ask">Or describe it in English<div class="group"><input id="request" placeholder="Try “less handling”" maxlength="140"><button id="send">Apply</button></div></label><div id="status" role="status"></div>
+</form>
+<article class="drawing"><div class="bar"><h2><small>02</small> Inside the box</h2><button id="spin" title="Turn view 90 degrees">↻ Rotate</button></div>
+<div id="tabs"></div>
+<div id="sketch"></div>
+<div class="views"><div class="group" id="layers"></div><p id="caption"></p></div>
+<div class="plot"><div class="bar"><h3>Quantity vs. cost</h3><span id="jump"></span></div><div id="curve"></div><div id="insight"></div></div>
+</article>
+<aside><div class="ticket"><h2><small>03</small> Dispatch slip</h2><div id="quote" aria-live="polite">Calculating…</div><div class="fine">Illustrative USD rates · No live carrier quote</div></div>
+<div id="checks"><h3>Check the plan</h3><p id="tested"></p><button id="peer">Run second inspection ↗</button><div id="result" role="status"></div></div>
+<div class="exports"><label>Private reference <input id="note" maxlength="55" placeholder="Only on your printout"></label><div class="group"><button id="print">Print plan</button><button id="export">Proof ↓</button></div></div>
+</aside></section><footer><div>One product per batch. Repeated row patterns, axis-aligned, no nesting. Confirm clearances and real rates before packing.</div><button id="tariff">View carton rates ↗</button></footer>
+<details><summary>Open network &amp; developer tools</summary><p>Local neural intent routing, integer-cent optimization, browser-only verification. No tracking, sign-in or API key.</p>
+<nav><a href="agent-manifest.json">Manifest</a><a href="packstep.network.json">Agents</a><a href="runtime.js">Runtime</a><a href="catalog.json">Actions</a><a href="lab.html">Test bench ↗</a><a href="README.md">Integration guide</a></nav></details>
+</main><div id="sheet"></div>
+<dialog id="modal"><button id="close">Close ×</button><div id="content"></div></dialog>
+<dialog id="gate"><h2>Load inspection rules?</h2><p id="why"></p><code id="dest"></code><p>This sends a public file request. Your browser runs the check here. No order, private note, cookies or API key go to the host.</p><div class="group"><button id="deny">Decline</button><button id="allow">Allow this GET</button></div></dialog>
+<script type="module" src="app.js"></script></body></html>
