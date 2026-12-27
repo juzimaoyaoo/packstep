@@ -38,3 +38,5 @@ There are two read-only [MCP](https://modelcontextprotocol.io/specification/2025
 Run node test.mjs inside this folder for deterministic regression tests. The example.json file is an independent replay fixture. The optional Python script train.py retrains the text router on synthetic phrases with PyTorch. Developer probes informed training and are not held-out performance measurements. The tests and the rates are demonstrations, not field data.
 
 Built with OpenAI Codex assistance for design, implementation, original vector artwork, synthetic examples, testing and documentation.
+
+The two HTML entry points include the reviewed modules, stylesheet and local JSON snapshots in the document to avoid a serial chain of network fetches on slow connections. The standalone runtime and manifest remain available. External inspection always requests live data after permission. To rebuild the pages after an edit, use python3 build.py in this folder, then run the tests again.
